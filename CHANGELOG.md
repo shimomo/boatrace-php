@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## [0.4.1] - 2026-12-19
 
 - refactor: use child steps for the win and place payout cells like the other bet types
