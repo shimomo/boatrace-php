@@ -138,6 +138,20 @@ final class ResultParserTest extends TestCase
      * @return void
      */
     #[Test]
+    public function parseWeatherValuesReturnNullWhenOnlyTheUnitIsPrinted(): void
+    {
+        $this->assertSame(['wind_speed_source' => '3m', 'wind_speed' => 3], $this->resultParser->parseWindSpeed('3m'));
+        $this->assertNull($this->resultParser->parseWindSpeed('m')['wind_speed']);
+        $this->assertNull($this->resultParser->parseWaveHeight('cm')['wave_height']);
+        $this->assertSame(33.0, $this->resultParser->parseAirTemperature('33.0℃')['air_temperature']);
+        $this->assertNull($this->resultParser->parseAirTemperature('℃')['air_temperature']);
+        $this->assertNull($this->resultParser->parseWaterTemperature('℃')['water_temperature']);
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function throwsBadMethodCallExceptionWhenCallingUndefinedMethod(): void
     {
         $this->expectException(BadMethodCallException::class);

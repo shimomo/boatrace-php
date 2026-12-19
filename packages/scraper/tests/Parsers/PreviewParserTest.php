@@ -227,6 +227,32 @@ final class PreviewParserTest extends TestCase
      * @return void
      */
     #[Test]
+    public function parseWeightReturnsNullWhenNotPrinted(): void
+    {
+        $this->assertSame(['weight_source' => '47.2kg', 'weight' => 47.2], $this->previewParser->parseWeight('47.2kg'));
+        $this->assertSame(['weight_source' => '-', 'weight' => null], $this->previewParser->parseWeight('-'));
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function parseWeatherValuesReturnNullWhenOnlyTheUnitIsPrinted(): void
+    {
+        $this->assertSame(['wind_speed_source' => '6m', 'wind_speed' => 6], $this->previewParser->parseWindSpeed('6m'));
+        $this->assertNull($this->previewParser->parseWindSpeed('m')['wind_speed']);
+        $this->assertSame(['wave_height_source' => '0cm', 'wave_height' => 0], $this->previewParser->parseWaveHeight('0cm'));
+        $this->assertNull($this->previewParser->parseWaveHeight('cm')['wave_height']);
+        $this->assertSame(18.0, $this->previewParser->parseAirTemperature('18.0℃')['air_temperature']);
+        $this->assertNull($this->previewParser->parseAirTemperature('℃')['air_temperature']);
+        $this->assertSame(22.0, $this->previewParser->parseWaterTemperature('22.0℃')['water_temperature']);
+        $this->assertNull($this->previewParser->parseWaterTemperature('℃')['water_temperature']);
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function throwsBadMethodCallExceptionWhenCallingUndefinedMethod(): void
     {
         $this->expectException(BadMethodCallException::class);

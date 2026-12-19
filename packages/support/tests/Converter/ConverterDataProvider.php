@@ -60,6 +60,51 @@ final class ConverterDataProvider
 
     /**
      * @return non-empty-list<array{
+     *     value: ?string,
+     *     unit: string,
+     *     expected: ?int,
+     * }>
+     */
+    public static function toIntOrNullProvider(): array
+    {
+        return [
+            ['value' => '1800m', 'unit' => 'm', 'expected' => 1800],
+            ['value' => '26歳', 'unit' => '歳', 'expected' => 26],
+            ['value' => '12', 'unit' => '', 'expected' => 12],
+            ['value' => '0', 'unit' => '', 'expected' => 0],
+            ['value' => '-', 'unit' => '', 'expected' => null],
+            ['value' => '-m', 'unit' => 'm', 'expected' => null],
+            ['value' => '3cm', 'unit' => 'm', 'expected' => null],
+            ['value' => '', 'unit' => '', 'expected' => null],
+            ['value' => null, 'unit' => 'm', 'expected' => null],
+        ];
+    }
+
+    /**
+     * @return non-empty-list<array{
+     *     value: ?string,
+     *     unit: string,
+     *     expected: ?float,
+     * }>
+     */
+    public static function toFloatOrNullProvider(): array
+    {
+        return [
+            ['value' => '52.2kg', 'unit' => 'kg', 'expected' => 52.2],
+            ['value' => '18.0℃', 'unit' => '℃', 'expected' => 18.0],
+            ['value' => '0.0kg', 'unit' => 'kg', 'expected' => 0.0],
+            ['value' => '-0.5', 'unit' => '', 'expected' => -0.5],
+            ['value' => '0.15', 'unit' => '', 'expected' => 0.15],
+            ['value' => '-', 'unit' => 'kg', 'expected' => null],
+            ['value' => '-', 'unit' => '', 'expected' => null],
+            ['value' => '℃', 'unit' => '℃', 'expected' => null],
+            ['value' => '', 'unit' => '', 'expected' => null],
+            ['value' => null, 'unit' => 'kg', 'expected' => null],
+        ];
+    }
+
+    /**
+     * @return non-empty-list<array{
      *     arguments: non-empty-string,
      *     expected: non-empty-string,
      * }>

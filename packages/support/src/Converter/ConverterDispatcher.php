@@ -57,6 +57,19 @@ final class ConverterDispatcher implements ConverterDispatcherContract
 
     /**
      * @param int|float|string|null $value
+     * @param string $unit
+     * @return ?int
+     */
+    #[\Override]
+    public function toIntOrNull(int|float|string|null $value, string $unit = ''): ?int
+    {
+        $value = $this->removeUnit($value, $unit);
+
+        return is_numeric($value) ? (int) $value : null;
+    }
+
+    /**
+     * @param int|float|string|null $value
      * @return ?float
      */
     #[\Override]
@@ -83,6 +96,19 @@ final class ConverterDispatcher implements ConverterDispatcherContract
     public function toFloatOrReturn(int|float|string|null $value): int|float|string|null
     {
         return is_numeric($value) ? (float) $value : $value;
+    }
+
+    /**
+     * @param int|float|string|null $value
+     * @param string $unit
+     * @return ?float
+     */
+    #[\Override]
+    public function toFloatOrNull(int|float|string|null $value, string $unit = ''): ?float
+    {
+        $value = $this->removeUnit($value, $unit);
+
+        return is_numeric($value) ? (float) $value : null;
     }
 
     /**
@@ -176,5 +202,19 @@ final class ConverterDispatcher implements ConverterDispatcherContract
         } catch (ValueError) {
             return null;
         }
+    }
+
+    /**
+     * @param int|float|string|null $value
+     * @param string $unit
+     * @return int|float|string|null
+     */
+    private function removeUnit(int|float|string|null $value, string $unit): int|float|string|null
+    {
+        if (!is_string($value) || $unit === '' || !str_ends_with($value, $unit)) {
+            return $value;
+        }
+
+        return substr($value, 0, -strlen($unit));
     }
 }

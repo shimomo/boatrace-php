@@ -177,7 +177,7 @@ final class PreviewParser implements PreviewParserContract
 
         return array_combine(self::WIND_SPEED_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toInt($value),
+            $this->converter->toIntOrNull($value, 'm'),
         ]);
     }
 
@@ -219,7 +219,7 @@ final class PreviewParser implements PreviewParserContract
 
         return array_combine(self::WAVE_HEIGHT_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toInt($value),
+            $this->converter->toIntOrNull($value, 'cm'),
         ]);
     }
 
@@ -259,7 +259,7 @@ final class PreviewParser implements PreviewParserContract
 
         return array_combine(self::AIR_TEMPERATURE_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toFloat($value),
+            $this->converter->toFloatOrNull($value, '℃'),
         ]);
     }
 
@@ -279,7 +279,7 @@ final class PreviewParser implements PreviewParserContract
 
         return array_combine(self::WATER_TEMPERATURE_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toFloat($value),
+            $this->converter->toFloatOrNull($value, '℃'),
         ]);
     }
 
@@ -366,7 +366,7 @@ final class PreviewParser implements PreviewParserContract
 
         return array_combine(self::WEIGHT_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toFloat($value),
+            $this->converter->toFloatOrNull($value, 'kg'),
         ]);
     }
 
@@ -386,7 +386,7 @@ final class PreviewParser implements PreviewParserContract
 
         return array_combine(self::WEIGHT_ADJUSTMENT_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toFloat($value),
+            $this->converter->toFloatOrNull($value),
         ]);
     }
 
@@ -406,7 +406,7 @@ final class PreviewParser implements PreviewParserContract
 
         return array_combine(self::EXHIBITION_TIME_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toFloat($value),
+            $this->converter->toFloatOrNull($value),
         ]);
     }
 
@@ -426,7 +426,7 @@ final class PreviewParser implements PreviewParserContract
 
         return array_combine(self::TILT_ADJUSTMENT_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toFloat($value),
+            $this->converter->toFloatOrNull($value),
         ]);
     }
 

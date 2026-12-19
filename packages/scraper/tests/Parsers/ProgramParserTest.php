@@ -230,6 +230,49 @@ final class ProgramParserTest extends TestCase
      * @return void
      */
     #[Test]
+    public function parseBranchNumberAndBirthplaceNumberAndAgeAndWeightStripsUnits(): void
+    {
+        $parsed = $this->programParser->parseBranchNumberAndBirthplaceNumberAndAgeAndWeight('静岡/静岡 48歳/52.1kg');
+
+        $this->assertSame(48, $parsed['age']);
+        $this->assertSame(52.1, $parsed['weight']);
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function parseBranchNumberAndBirthplaceNumberAndAgeAndWeightReturnsNullWeightWhenNotPrinted(): void
+    {
+        $parsed = $this->programParser->parseBranchNumberAndBirthplaceNumberAndAgeAndWeight('大阪/長崎 57歳/-');
+
+        $this->assertSame(57, $parsed['age']);
+        $this->assertSame('-', $parsed['weight_source']);
+        $this->assertNull($parsed['weight']);
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function parseFlyingCountAndLateCountAndAverageStartTimingReturnsNullTimingWhenNotPrinted(): void
+    {
+        $this->assertSame(
+            [
+                'flying_count_source' => 'F0',
+                'flying_count' => 0,
+                'late_count_source' => 'L0',
+                'late_count' => 0,
+                'average_start_timing' => null,
+            ],
+            $this->programParser->parseFlyingCountAndLateCountAndAverageStartTiming('F0 L0 -')
+        );
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function throwsBadMethodCallExceptionWhenCallingUndefinedMethod(): void
     {
         $this->expectException(BadMethodCallException::class);

@@ -31,6 +31,13 @@ interface ConverterDispatcher extends Converter
 
     /**
      * @param int|float|string|null $value
+     * @param string $unit
+     * @return ?int
+     */
+    public function toIntOrNull(int|float|string|null $value, string $unit = ''): ?int;
+
+    /**
+     * @param int|float|string|null $value
      * @return ?float
      */
     public function toFloat(int|float|string|null $value): ?float;
@@ -46,6 +53,13 @@ interface ConverterDispatcher extends Converter
      * @return int|float|string|null
      */
     public function toFloatOrReturn(int|float|string|null $value): int|float|string|null;
+
+    /**
+     * @param int|float|string|null $value
+     * @param string $unit
+     * @return ?float
+     */
+    public function toFloatOrNull(int|float|string|null $value, string $unit = ''): ?float;
 
     /**
      * @param int|float|string|null $value

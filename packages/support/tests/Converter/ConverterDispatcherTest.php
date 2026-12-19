@@ -71,6 +71,32 @@ final class ConverterDispatcherTest extends TestCase
     }
 
     /**
+     * @param ?string $value
+     * @param string $unit
+     * @param ?int $expected
+     * @return void
+     */
+    #[Test]
+    #[DataProviderExternal(ConverterDataProvider::class, 'toIntOrNullProvider')]
+    public function toIntOrNullReturnsNullUnlessNumeric(?string $value, string $unit, ?int $expected): void
+    {
+        $this->assertSame($expected, $this->converter->toIntOrNull($value, $unit));
+    }
+
+    /**
+     * @param ?string $value
+     * @param string $unit
+     * @param ?float $expected
+     * @return void
+     */
+    #[Test]
+    #[DataProviderExternal(ConverterDataProvider::class, 'toFloatOrNullProvider')]
+    public function toFloatOrNullReturnsNullUnlessNumeric(?string $value, string $unit, ?float $expected): void
+    {
+        $this->assertSame($expected, $this->converter->toFloatOrNull($value, $unit));
+    }
+
+    /**
      * @param non-empty-string $arguments
      * @param non-empty-string $expected
      * @return void

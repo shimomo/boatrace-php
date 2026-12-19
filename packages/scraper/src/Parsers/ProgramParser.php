@@ -213,7 +213,7 @@ final class ProgramParser implements ProgramParserContract
         return array_combine(self::SUBTITLE_AND_DIATANCE_KEYS, [
             $this->converter->toString($subtitleSource),
             $this->converter->toString($distanceSource),
-            $this->converter->toInt($distanceSource),
+            $this->converter->toIntOrNull($distanceSource, 'm'),
         ]);
     }
 
@@ -282,7 +282,7 @@ final class ProgramParser implements ProgramParserContract
         $rankNumberSource = array_pop($values);
 
         return array_combine(self::NUMBER_AND_RANK_NUMBER_KEYS, [
-            $this->converter->toInt($numberSource),
+            $this->converter->toIntOrNull($numberSource),
             $this->converter->toString($rankNumberSource),
             $this->converter->toInt($this->converter->toEnumOrNull(fn() => Rank::fromShortName($rankNumberSource))?->value),
         ]);
@@ -334,9 +334,9 @@ final class ProgramParser implements ProgramParserContract
             $this->converter->toString($birthplaceNumberSource),
             $this->converter->toInt($this->converter->toEnumOrNull(fn() => Prefecture::fromShortName($birthplaceNumberSource))?->value),
             $this->converter->toString($ageSource),
-            $this->converter->toInt($ageSource),
+            $this->converter->toIntOrNull($ageSource, '歳'),
             $this->converter->toString($weightSource),
-            $this->converter->toFloat($weightSource),
+            $this->converter->toFloatOrNull($weightSource, 'kg'),
         ]);
     }
 
@@ -365,10 +365,10 @@ final class ProgramParser implements ProgramParserContract
 
         return array_combine(self::FLYING_COUNT_AND_LATE_COUNT_AND_AVERAGE_START_TIMING_KEYS, [
             $this->converter->toString($flyingCountSource),
-            $this->converter->toInt($flyingCountSource === null ? null : mb_ltrim($flyingCountSource, 'F')),
+            $this->converter->toIntOrNull($flyingCountSource === null ? null : mb_ltrim($flyingCountSource, 'F')),
             $this->converter->toString($lateCountSource),
-            $this->converter->toInt($lateCountSource === null ? null : mb_ltrim($lateCountSource, 'L')),
-            $this->converter->toFloat($averageStartTimingSource),
+            $this->converter->toIntOrNull($lateCountSource === null ? null : mb_ltrim($lateCountSource, 'L')),
+            $this->converter->toFloatOrNull($averageStartTimingSource),
         ]);
     }
 
@@ -394,9 +394,9 @@ final class ProgramParser implements ProgramParserContract
         $nationalTop3Percent = array_shift($values);
 
         return array_combine(self::NATIONAL_WIN_RATE_AND_NATIONAL_TOP_2_3_PERCENT_KEYS, [
-            $this->converter->toFloat($nationalWinRate),
-            $this->converter->toFloat($nationalTop2Percent),
-            $this->converter->toFloat($nationalTop3Percent),
+            $this->converter->toFloatOrNull($nationalWinRate),
+            $this->converter->toFloatOrNull($nationalTop2Percent),
+            $this->converter->toFloatOrNull($nationalTop3Percent),
         ]);
     }
 
@@ -422,9 +422,9 @@ final class ProgramParser implements ProgramParserContract
         $localTop3Percent = array_shift($values);
 
         return array_combine(self::LOCAL_WIN_RATE_AND_LOCAL_TOP_2_3_PERCENT_KEYS, [
-            $this->converter->toFloat($localWinRate),
-            $this->converter->toFloat($localTop2Percent),
-            $this->converter->toFloat($localTop3Percent),
+            $this->converter->toFloatOrNull($localWinRate),
+            $this->converter->toFloatOrNull($localTop2Percent),
+            $this->converter->toFloatOrNull($localTop3Percent),
         ]);
     }
 
@@ -450,9 +450,9 @@ final class ProgramParser implements ProgramParserContract
         $motorTop3Percent = array_shift($values);
 
         return array_combine(self::MOTOR_NUMBER_AND_MOTOR_TOP_2_3_PERCENT_KEYS, [
-            $this->converter->toInt($motorNumber),
-            $this->converter->toFloat($motorTop2Percent),
-            $this->converter->toFloat($motorTop3Percent),
+            $this->converter->toIntOrNull($motorNumber),
+            $this->converter->toFloatOrNull($motorTop2Percent),
+            $this->converter->toFloatOrNull($motorTop3Percent),
         ]);
     }
 
@@ -478,9 +478,9 @@ final class ProgramParser implements ProgramParserContract
         $boatTop3Percent = array_shift($values);
 
         return array_combine(self::BOAT_NUMBER_AND_BOAT_TOP_2_3_PERCENT_KEYS, [
-            $this->converter->toInt($boatNumber),
-            $this->converter->toFloat($boatTop2Percent),
-            $this->converter->toFloat($boatTop3Percent),
+            $this->converter->toIntOrNull($boatNumber),
+            $this->converter->toFloatOrNull($boatTop2Percent),
+            $this->converter->toFloatOrNull($boatTop3Percent),
         ]);
     }
 

@@ -18,11 +18,15 @@ use Boatrace\Types\Contracts\Converter\ConverterResponse as ConverterResponseCon
  * @method static \Boatrace\Types\Contracts\Converter\ConverterResponse
  *     toIntOrReturn(int|float|string|null $value)
  * @method static \Boatrace\Types\Contracts\Converter\ConverterResponse
+ *     toIntOrNull(int|float|string|null $value, string $unit = '')
+ * @method static \Boatrace\Types\Contracts\Converter\ConverterResponse
  *     toFloat(int|float|string|null $value)
  * @method static \Boatrace\Types\Contracts\Converter\ConverterResponse
  *     toFloatStrict(int|float|string $value)
  * @method static \Boatrace\Types\Contracts\Converter\ConverterResponse
  *     toFloatOrReturn(int|float|string|null $value)
+ * @method static \Boatrace\Types\Contracts\Converter\ConverterResponse
+ *     toFloatOrNull(int|float|string|null $value, string $unit = '')
  * @method static \Boatrace\Types\Contracts\Converter\ConverterResponse
  *     toString(int|float|string|null $value)
  * @method static \Boatrace\Types\Contracts\Converter\ConverterResponse

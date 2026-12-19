@@ -39,6 +39,32 @@ final class ConverterTest extends TestCase
     }
 
     /**
+     * @param ?string $value
+     * @param string $unit
+     * @param ?int $expected
+     * @return void
+     */
+    #[Test]
+    #[DataProviderExternal(ConverterDataProvider::class, 'toIntOrNullProvider')]
+    public function toIntOrNullReturnsNullUnlessNumeric(?string $value, string $unit, ?int $expected): void
+    {
+        $this->assertSame($expected, Converter::toIntOrNull($value, $unit)->getValue());
+    }
+
+    /**
+     * @param ?string $value
+     * @param string $unit
+     * @param ?float $expected
+     * @return void
+     */
+    #[Test]
+    #[DataProviderExternal(ConverterDataProvider::class, 'toFloatOrNullProvider')]
+    public function toFloatOrNullReturnsNullUnlessNumeric(?string $value, string $unit, ?float $expected): void
+    {
+        $this->assertSame($expected, Converter::toFloatOrNull($value, $unit)->getValue());
+    }
+
+    /**
      * @param non-empty-string $arguments
      * @param non-empty-string $expected
      * @return void

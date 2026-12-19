@@ -126,7 +126,7 @@ final class ResultParser implements ResultParserContract
 
         return array_combine(self::WIND_SPEED_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toInt($value),
+            $this->converter->toIntOrNull($value, 'm'),
         ]);
     }
 
@@ -168,7 +168,7 @@ final class ResultParser implements ResultParserContract
 
         return array_combine(self::WAVE_HEIGHT_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toInt($value),
+            $this->converter->toIntOrNull($value, 'cm'),
         ]);
     }
 
@@ -208,7 +208,7 @@ final class ResultParser implements ResultParserContract
 
         return array_combine(self::AIR_TEMPERATURE_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toFloat($value),
+            $this->converter->toFloatOrNull($value, '℃'),
         ]);
     }
 
@@ -228,7 +228,7 @@ final class ResultParser implements ResultParserContract
 
         return array_combine(self::WATER_TEMPERATURE_KEYS, [
             $this->converter->toString($value),
-            $this->converter->toFloat($value),
+            $this->converter->toFloatOrNull($value, '℃'),
         ]);
     }
 
