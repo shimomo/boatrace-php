@@ -42,9 +42,9 @@ final class OddsFilter implements OddsFilterContract
             return null;
         }
 
-        $value = $this->trimmer->trimOrNull($element->text());
+        $value = $this->trimmer->trimOrNull($this->converter->toKana($element->text()));
 
-        return is_numeric($value) ? $this->converter->toFloat($value) : null;
+        return $this->converter->toFloatOrNull($value);
     }
 
     /**
@@ -61,8 +61,9 @@ final class OddsFilter implements OddsFilterContract
         $response = ['lower_limit' => null, 'upper_limit' => null];
 
         $element = $crawler->filterXPath($xpath);
+        $text = $element->count() ? $this->converter->toKana($element->text()) : null;
 
-        if ($element->count() && count($odds = explode('-', $element->text())) === 2) {
+        if ($text !== null && count($odds = explode('-', $text)) === 2) {
             $lowerLimit = $this->trimmer->trimOrNull(array_shift($odds));
             $upperLimit = $this->trimmer->trimOrNull(array_shift($odds));
 

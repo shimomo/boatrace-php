@@ -27,6 +27,8 @@ final class OddsFilterTest extends TestCase
                 <span class="absent">欠場</span>
                 <span class="range">3.4-5.6</span>
                 <span class="brokenRange">欠場-5.6</span>
+                <span class="fullWidthOdds">１２．３</span>
+                <span class="fullWidthRange">３．４－５．６</span>
             </body>
         </html>
         HTML;
@@ -105,6 +107,27 @@ final class OddsFilterTest extends TestCase
         $this->assertSame(
             ['lower_limit' => null, 'upper_limit' => null],
             $this->oddsFilter->byXPathAsRange($this->crawler, '//span[@class="brokenRange"]')
+        );
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function byXPathReadsFullWidthDigits(): void
+    {
+        $this->assertSame(12.3, $this->oddsFilter->byXPath($this->crawler, '//span[@class="fullWidthOdds"]'));
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function byXPathAsRangeReadsFullWidthDigitsAndHyphen(): void
+    {
+        $this->assertSame(
+            ['lower_limit' => 3.4, 'upper_limit' => 5.6],
+            $this->oddsFilter->byXPathAsRange($this->crawler, '//span[@class="fullWidthRange"]')
         );
     }
 
