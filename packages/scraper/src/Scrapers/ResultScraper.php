@@ -373,13 +373,13 @@ final class ResultScraper implements ResultScraperContract
                 '%s/div[2]/div[%d]/div[1]/div/table/tbody[5]/tr[5]/td[1]',
             ], range(1, 3)),
             'win' => $this->scrapeCombinations($scraper, $baseLevel, [
-                '%s//div[2]/div[%d]/div[1]/div/table/tbody[6]/tr[1]/td[2]',
-                '%s//div[2]/div[%d]/div[1]/div/table/tbody[6]/tr[2]/td[1]',
+                '%s/div[2]/div[%d]/div[1]/div/table/tbody[6]/tr[1]/td[2]',
+                '%s/div[2]/div[%d]/div[1]/div/table/tbody[6]/tr[2]/td[1]',
             ], range(1, 1)),
             'place' => $this->scrapeCombinations($scraper, $baseLevel, [
-                '%s//div[2]/div[%d]/div[1]/div/table/tbody[7]/tr[1]/td[2]',
-                '%s//div[2]/div[%d]/div[1]/div/table/tbody[7]/tr[2]/td[1]',
-                '%s//div[2]/div[%d]/div[1]/div/table/tbody[7]/tr[3]/td[1]',
+                '%s/div[2]/div[%d]/div[1]/div/table/tbody[7]/tr[1]/td[2]',
+                '%s/div[2]/div[%d]/div[1]/div/table/tbody[7]/tr[2]/td[1]',
+                '%s/div[2]/div[%d]/div[1]/div/table/tbody[7]/tr[3]/td[1]',
             ], range(1, 1)),
         ];
     }
