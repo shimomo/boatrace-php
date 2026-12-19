@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## [0.4.0] - 2026-12-19
 
 - fix: return null instead of zero for non-numeric cells in the program, preview and result parsers
