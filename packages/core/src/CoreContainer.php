@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Boatrace\Core;
 
 use Boatrace\Types\Contracts\Core\CoreContainer as CoreContainerContract;
-use Boatrace\Types\Contracts\Definitions\Definitions as DefinitionsContract;
 use DI\Container;
 use DI\ContainerBuilder;
 use LogicException;
@@ -102,7 +101,7 @@ final class CoreContainer implements CoreContainerContract
         $paths = [];
 
         foreach (self::PROVIDERS as $provider) {
-            if (!class_exists($provider) || !is_subclass_of($provider, DefinitionsContract::class)) {
+            if (!class_exists($provider)) {
                 continue;
             }
 
