@@ -29,17 +29,17 @@ final class BrowserDispatcher implements BrowserDispatcherContract
     /**
      * @var int
      */
-    private const int ANCHOR_MAJOR = 151;
+    private const int ANCHOR_MAJOR = 160;
 
     /**
      * @var non-empty-string
      */
-    private const string ANCHOR_DATE = '2026-07-28';
+    private const string ANCHOR_DATE = '2027-01-05';
 
     /**
      * @var int
      */
-    private const int RELEASE_INTERVAL_DAYS = 28;
+    private const int RELEASE_INTERVAL_DAYS = 14;
 
     /**
      * @var int

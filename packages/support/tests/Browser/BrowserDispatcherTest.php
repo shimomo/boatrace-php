@@ -31,12 +31,12 @@ final class BrowserDispatcherTest extends TestCase
     /**
      * @var non-empty-string
      */
-    private const string ANCHOR_DATE = '2026-07-28';
+    private const string ANCHOR_DATE = '2027-01-05';
 
     /**
      * @var int
      */
-    private const int ANCHOR_MAJOR = 151;
+    private const int ANCHOR_MAJOR = 160;
 
     /**
      * @psalm-suppress PropertyNotSetInConstructor
@@ -90,11 +90,29 @@ final class BrowserDispatcherTest extends TestCase
      * @return void
      */
     #[Test]
-    public function createAdvancesOneMajorEveryFourWeeks(): void
+    public function createAdvancesOneMajorEveryTwoWeeks(): void
     {
-        $this->assertSame(153, $this->chromeMajorVersionOn('2026-08-24'));
-        $this->assertSame(154, $this->chromeMajorVersionOn('2026-08-25'));
-        $this->assertSame(166, $this->chromeMajorVersionOn('2027-08-07'));
+        $this->assertSame(162, $this->chromeMajorVersionOn('2027-01-18'));
+        $this->assertSame(163, $this->chromeMajorVersionOn('2027-01-19'));
+        $this->assertSame(177, $this->chromeMajorVersionOn('2027-08-07'));
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
+    public function createLeadsTheScheduledStableByTwoMajors(): void
+    {
+        // Chrome のリリース日程（2026-12-29 に確認）
+        foreach ([
+            '2027-01-05' => 160,
+            '2027-01-19' => 161,
+            '2027-03-30' => 166,
+            '2027-06-08' => 171,
+            '2027-08-17' => 176,
+        ] as $stableDate => $stableMajor) {
+            $this->assertSame($stableMajor + 2, $this->chromeMajorVersionOn($stableDate), $stableDate);
+        }
     }
 
     /**
