@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## [0.4.2] - 2026-12-30
+
+- fix: keep the Chrome version in browser headers ahead of stable releases
+- refactor: drop the redundant subclass check when collecting definitions
+- chore: update CHANGELOG.md
 
 ## [0.4.1] - 2026-12-19
 
