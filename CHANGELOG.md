@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## [0.4.2] - 2026-12-30
 
 - fix: keep the Chrome version in browser headers ahead of stable releases
